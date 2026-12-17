@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff4f7"><meta name="description" content="딸기한국어 Strawberry Korean — 每天15分钟，轻松学韩语">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>딸기한국어 · Strawberry Korean</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><div class="brand"><span class="berry">🍓</span><div><b>딸기한국어</b><small>STRAWBERRY KOREAN</small></div></div><button class="avatar" aria-label="个人资料">🐰</button></header>
+  <main>
+    <section class="hello"><div><p class="eyebrow">THURSDAY · 오늘도 화이팅!</p><h1>今天也来学一点<br><em>韩语吧 ♡</em></h1><p class="sub">慢慢来，也是在向前走。</p></div><div class="mascot">🐰<span>🍓</span></div></section>
+    <section class="streak-row"><div class="streak">🔥 <b id="streak">3</b><small>连续学习天数</small></div><div class="streak">⭐ <b>120</b><small>累计经验值</small></div><div class="streak">💗 <b>15 min</b><small>今日目标</small></div></section>
+    <section class="daily card"><div class="section-head"><div><span class="eyebrow">YOUR DAILY QUEST</span><h2>今日学习任务</h2></div><span class="pill">第 01 天</span></div><div class="progress"><span></span></div><div class="progress-meta"><span>完成 0 / 5 个任务</span><b>0%</b></div>
+      <div class="quest-list">
+        <button class="quest" data-lesson="词汇"><span class="q-icon pink">가</span><span><b>今日词汇</b><small>认识 5 个日常韩语单词</small></span><span class="q-time">3 min　›</span></button>
+        <button class="quest" data-lesson="语法"><span class="q-icon peach">✎</span><span><b>语法小课堂</b><small>学习一个核心语法点</small></span><span class="q-time">4 min　›</span></button>
+        <button class="quest" data-lesson="听力"><span class="q-icon lilac">♫</span><span><b>听力挑战</b><small>听懂一段生活对话</small></span><span class="q-time">3 min　›</span></button>
+        <button class="quest" data-lesson="对话"><span class="q-icon mint">☏</span><span><b>开口说韩语</b><small>练习真实情景表达</small></span><span class="q-time">3 min　›</span></button>
+        <button class="quest" data-lesson="复习"><span class="q-icon yellow">↻</span><span><b>记忆复习</b><small>巩固今天和以前学过的内容</small></span><span class="q-time">2 min　›</span></button>
+      </div><button class="primary" id="start">开始今日学习 <span>→</span></button>
+    </section>
+    <section class="levels"><div class="section-head"><div><span class="eyebrow">YOUR JOURNEY</span><h2>我的韩语旅程</h2></div><a href="#course">全部课程 ↗</a></div><div class="level-grid"><div class="level active"><span>🌱</span><b>入门启程</b><small>发音 · 韩文字母</small><i>进行中</i></div><div class="level"><span>🍰</span><b>初级 I</b><small>基础生活表达</small><i>待解锁</i></div><div class="level"><span>🧸</span><b>初级 II</b><small>日常沟通</small><i>待解锁</i></div><div class="level"><span>🎀</span><b>中级 I</b><small>TOPIK 3 级方向</small><i>待解锁</i></div><div class="level"><span>🏆</span><b>中级 II</b><small>TOPIK 4 级方向</small><i>待解锁</i></div></div></section>
+    <section class="note"><span>🍓 오늘의 한마디</span><p>천천히 해도 괜찮아요.</p><small>慢慢来也没关系。</small></section>
+  </main>
+  <nav class="tabbar"><a class="selected" href="#"><span>⌂</span>首页</a><a href="#course"><span>▤</span>课程</a><a href="#review"><span>↻</span>复习</a><a href="#stats"><span>♡</span>我的</a></nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
