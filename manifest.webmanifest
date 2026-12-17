@@ -1,10 +1,9 @@
 {
-  "name": "딸기한국어 · Strawberry Korean",
+  "name": "딸기한국어 · 草莓韩语",
   "short_name": "草莓韩语",
-  "lang": "zh-CN",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fffafb",
-  "theme_color": "#fff4f7",
-  "icons": []
+  "background_color": "#fff9fb",
+  "theme_color": "#fff0f5",
+  "lang": "zh-CN"
 }

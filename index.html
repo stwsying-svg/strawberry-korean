@@ -1,31 +1,83 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff4f7"><meta name="description" content="딸기한국어 Strawberry Korean — 每天15分钟，轻松学韩语">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
-<title>딸기한국어 · Strawberry Korean</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>딸기한국어 · 草莓韩语</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<div class="app-shell">
-  <header class="topbar"><div class="brand"><span class="berry">🍓</span><div><b>딸기한국어</b><small>STRAWBERRY KOREAN</small></div></div><button class="avatar" aria-label="个人资料">🐰</button></header>
-  <main>
-    <section class="hello"><div><p class="eyebrow">THURSDAY · 오늘도 화이팅!</p><h1>今天也来学一点<br><em>韩语吧 ♡</em></h1><p class="sub">慢慢来，也是在向前走。</p></div><div class="mascot">🐰<span>🍓</span></div></section>
-    <section class="streak-row"><div class="streak">🔥 <b id="streak">3</b><small>连续学习天数</small></div><div class="streak">⭐ <b>120</b><small>累计经验值</small></div><div class="streak">💗 <b>15 min</b><small>今日目标</small></div></section>
-    <section class="daily card"><div class="section-head"><div><span class="eyebrow">YOUR DAILY QUEST</span><h2>今日学习任务</h2></div><span class="pill">第 01 天</span></div><div class="progress"><span></span></div><div class="progress-meta"><span>完成 0 / 5 个任务</span><b>0%</b></div>
-      <div class="quest-list">
-        <button class="quest" data-lesson="词汇"><span class="q-icon pink">가</span><span><b>今日词汇</b><small>认识 5 个日常韩语单词</small></span><span class="q-time">3 min　›</span></button>
-        <button class="quest" data-lesson="语法"><span class="q-icon peach">✎</span><span><b>语法小课堂</b><small>学习一个核心语法点</small></span><span class="q-time">4 min　›</span></button>
-        <button class="quest" data-lesson="听力"><span class="q-icon lilac">♫</span><span><b>听力挑战</b><small>听懂一段生活对话</small></span><span class="q-time">3 min　›</span></button>
-        <button class="quest" data-lesson="对话"><span class="q-icon mint">☏</span><span><b>开口说韩语</b><small>练习真实情景表达</small></span><span class="q-time">3 min　›</span></button>
-        <button class="quest" data-lesson="复习"><span class="q-icon yellow">↻</span><span><b>记忆复习</b><small>巩固今天和以前学过的内容</small></span><span class="q-time">2 min　›</span></button>
-      </div><button class="primary" id="start">开始今日学习 <span>→</span></button>
-    </section>
-    <section class="levels"><div class="section-head"><div><span class="eyebrow">YOUR JOURNEY</span><h2>我的韩语旅程</h2></div><a href="#course">全部课程 ↗</a></div><div class="level-grid"><div class="level active"><span>🌱</span><b>入门启程</b><small>发音 · 韩文字母</small><i>进行中</i></div><div class="level"><span>🍰</span><b>初级 I</b><small>基础生活表达</small><i>待解锁</i></div><div class="level"><span>🧸</span><b>初级 II</b><small>日常沟通</small><i>待解锁</i></div><div class="level"><span>🎀</span><b>中级 I</b><small>TOPIK 3 级方向</small><i>待解锁</i></div><div class="level"><span>🏆</span><b>中级 II</b><small>TOPIK 4 级方向</small><i>待解锁</i></div></div></section>
-    <section class="note"><span>🍓 오늘의 한마디</span><p>천천히 해도 괜찮아요.</p><small>慢慢来也没关系。</small></section>
-  </main>
-  <nav class="tabbar"><a class="selected" href="#"><span>⌂</span>首页</a><a href="#course"><span>▤</span>课程</a><a href="#review"><span>↻</span>复习</a><a href="#stats"><span>♡</span>我的</a></nav>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
+<header class="top">
+  <div><span class="logo">🍓</span><span class="brand">딸기한국어</span><small>草莓韩语</small></div>
+  <div class="streak">🔥 <b id="streak">1</b> 天</div>
+</header>
+<main>
+  <section class="welcome">
+    <div class="eyebrow">오늘도 한 걸음 · 今天也进步一点点</div>
+    <h1>안녕, 오늘도 함께 공부해요! 💗</h1>
+    <p>每天 15 分钟，从初级稳稳走向 TOPIK 4级。</p>
+    <div class="progress-head"><span>今日学习进度</span><b id="progressLabel">0 / 15 分钟</b></div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="progress-actions"><button id="addMinute" class="small-btn">完成 1 分钟学习 +</button><span id="progressHint">今天还没开始，加油！</span></div>
+  </section>
+
+  <section class="section-head"><div><span class="eyebrow">TODAY'S PLAN</span><h2>今日学习清单</h2></div><span class="pill">约 15 分钟</span></section>
+  <div class="task-grid">
+    <button class="task active" data-tab="words"><span class="task-icon">🧺</span><b>词汇</b><small>5 个单词 · 4分钟</small></button>
+    <button class="task" data-tab="grammar"><span class="task-icon">📒</span><b>语法</b><small>一个重点 · 4分钟</small></button>
+    <button class="task" data-tab="quiz"><span class="task-icon">✏️</span><b>TOPIK练习</b><small>小测验 · 4分钟</small></button>
+    <button class="task" data-tab="review"><span class="task-icon">🎀</span><b>复习本</b><small>回顾错题 · 3分钟</small></button>
+  </div>
+
+  <section class="study-panel" id="words">
+    <div class="panel-top"><div><span class="eyebrow">WORD OF THE DAY</span><h2>今日词汇</h2></div><span class="pill">初级 · 第1课</span></div>
+    <div class="flashcard">
+      <div class="word-count" id="wordCount">1 / 5</div>
+      <div class="korean-word" id="koreanWord">안녕하세요</div>
+      <div class="pronunciation" id="pronunciation">[안녕하세요]</div>
+      <div class="meaning" id="meaning">你好</div>
+      <div class="example" id="example">안녕하세요? 저는 학생이에요.<br><small>你好，我是学生。</small></div>
+      <div class="card-actions"><button class="outline" id="speak">🔊 听发音</button><button class="pink-btn" id="flip">记住了 ✓</button></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section class="study-panel hidden" id="grammar">
+    <div class="panel-top"><div><span class="eyebrow">GRAMMAR NOTE</span><h2>今日语法</h2></div><span class="pill">基础表达</span></div>
+    <article class="lesson-card">
+      <span class="tag">语法 01</span><h3>은/는 · 主题助词</h3>
+      <p>은/는 用来提示句子的主题，中文里常可理解为“至于……”。</p>
+      <div class="rule"><b>받침（有收音） + 은</b><br>학생<strong>은</strong> 학교에 가요. <small>学生去学校。</small></div>
+      <div class="rule"><b>无收音 + 는</b><br>저<strong>는</strong> 중국 사람이에요. <small>我是中国人。</small></div>
+      <div class="tip">🍓 小提示：저 + 는 → 저는；학생 + 은 → 학생은。</div>
+      <button class="pink-btn full" id="grammarDone">我学会了 ✓</button>
+    </article>
+  </section>
+
+  <section class="study-panel hidden" id="quiz">
+    <div class="panel-top"><div><span class="eyebrow">TOPIK MINI TEST</span><h2>TOPIK小练习</h2></div><span class="pill">词汇理解</span></div>
+    <article class="quiz-card">
+      <div class="question-no">问题 1 · 选择正确答案</div>
+      <h3>“학교” 的意思是什么？</h3>
+      <div class="answers" id="answers">
+        <button data-answer="A">A. 医院</button><button data-answer="B">B. 学校</button><button data-answer="C">C. 公司</button><button data-answer="D">D. 商店</button>
+      </div>
+      <p id="quizFeedback" class="feedback" aria-live="polite">选一个答案试试看吧！</p>
+      <button class="outline full" id="nextQuestion">再练一道</button>
+    </article>
+  </section>
+
+  <section class="study-panel hidden" id="review">
+    <div class="panel-top"><div><span class="eyebrow">MY REVIEW</span><h2>我的复习本</h2></div><span class="pill">本机保存</span></div>
+    <div class="review-card"><div class="review-number" id="mistakeCount">0</div><b>待复习项目</b><p>答错的题目会收集在这里，方便你之后再次练习。</p><div id="mistakeList" class="mistake-list">目前没有错题，继续保持！🌷</div></div>
+  </section>
+
+  <section class="quote"><span>오늘의 한마디</span><b>천천히 해도 괜찮아요.</b><small>慢慢来，也没关系。</small></section>
+</main>
+<nav class="bottom-nav"><button class="selected" data-tab="words">🏠<small>学习</small></button><button data-tab="grammar">📚<small>课程</small></button><button data-tab="quiz">📝<small>练习</small></button><button data-tab="review">🎀<small>复习</small></button></nav>
+<script src="./app.js"></script>
 </body></html>
